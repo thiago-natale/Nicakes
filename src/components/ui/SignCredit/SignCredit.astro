@@ -1,0 +1,41 @@
+---
+/**
+ * Selo "Feito por Sign Studio" para o rodapé dos sites de clientes.
+ * Envolve o Web Component <sign-credit> (sign-credit.js, na mesma pasta). O Astro empacota o script
+ * uma vez só, mesmo que o componente apareça mais de uma vez na página.
+ * O <a> de dentro é o fallback: sem JS, o link continua aparecendo.
+ */
+interface Props {
+  /** Texto antes da marca. Padrão: "Feito por" (ou "Made by" em lang="en"). */
+  text?: string;
+  lang?: 'pt' | 'en';
+  /** auto herda a cor do rodapé; light/dark usam os tokens da Sign Studio. */
+  theme?: 'auto' | 'light' | 'dark';
+  size?: 'sm' | 'md' | 'inherit';
+  /** Identificador do cliente na UTM. Padrão: domínio do site. */
+  client?: string;
+  nofollow?: boolean;
+  class?: string;
+}
+
+const { text, lang = 'pt', theme = 'auto', size = 'sm', client, nofollow = false, class: className } = Astro.props;
+const fallback = text ?? (lang === 'en' ? 'Made by' : 'Feito por');
+---
+
+<sign-credit
+  class={className}
+  text={text}
+  lang={lang}
+  theme={theme}
+  size={size}
+  client={client}
+  nofollow={nofollow ? '' : undefined}
+>
+  <a href="https://signstudio.com.br/" target="_blank" rel={nofollow ? 'noopener nofollow' : 'noopener'}>
+    {fallback} Sign Studio
+  </a>
+</sign-credit>
+
+<script>
+  import './sign-credit.js';
+</script>

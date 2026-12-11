@@ -1,6 +1,7 @@
 ---
 import Icon from '@/components/ui/Icon.astro';
 import Logo from '@/components/ui/Logo.astro';
+import SignCredit from '@/components/ui/SignCredit/SignCredit.astro';
 import { brand } from '@/data/brand';
 import { copyrightYear, legal } from '@/data/legal';
 import { socialLinks } from '@/data/social';
@@ -38,5 +39,9 @@ import { socialLinks } from '@/data/social';
       <li data-motion="ft-item"><a href="/privacidade" class="hover:underline">Privacidade</a></li>
       <li data-motion="ft-item"><a href="/termos" class="hover:underline">Termos de uso</a></li>
     </ul>
+  </div>
+
+  <div class="type-small mt-4 flex justify-center text-cocoa lg:mt-[0.5rem] lg:justify-end">
+    <span data-motion="ft-item"><SignCredit client="nicakes" size="inherit" /></span>
   </div>
 </footer>
