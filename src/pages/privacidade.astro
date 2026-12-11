@@ -1,0 +1,40 @@
+---
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import LegalContent from '@/components/sections/LegalContent/LegalContent.astro';
+import { brand } from '@/data/brand';
+import { phone, whatsappUrl } from '@/data/contact';
+import { legal } from '@/data/legal';
+import { address } from '@/data/location';
+---
+
+<!-- Texto-base: revisar com a Nicake's antes de publicar. -->
+<SiteLayout page="privacidade">
+  <LegalContent title="Política de privacidade" updated="novembro de 2026" page="privacidade">
+    <p>
+      Este site apresenta a {brand.fullName} e o nosso cardápio. Ele não tem cadastro nem área de login, e não envia dados
+      pessoais para servidores da Nicake’s.
+    </p>
+    <h2>Formulário de encomendas</h2>
+    <p>
+      Na página <a href="/encomendas">Encomendas</a>, as escolhas do bolo, o seu nome e as observações ficam salvos só no seu
+      navegador (armazenamento da sessão), para você não perder o pedido ao voltar do WhatsApp. Esses dados só saem do seu
+      aparelho quando você toca em “Enviar pedido pelo WhatsApp”: a mensagem abre no WhatsApp e é você quem decide enviá-la.
+      O botão “Limpar escolhas” apaga tudo, e fechar a aba também.
+    </p>
+    <h2>Serviços de terceiros</h2>
+    <p>
+      Ao clicar nos botões de WhatsApp, iFood ou Instagram, você é direcionado a esses serviços, que tratam seus dados segundo as
+      próprias políticas de privacidade. As fontes do site são servidas pelo próprio site, sem serviços externos.
+    </p>
+    <h2>Responsável pelo site</h2>
+    <p>
+      {brand.fullName} — CNPJ {legal.cnpj}. {address.street}, {address.district}, {address.city} –
+      {address.state}, CEP {address.postalCode}. Atendimento pelo WhatsApp
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">{phone.display}</a>.
+    </p>
+    <h2>Contato</h2>
+    <p>
+      Dúvidas sobre privacidade podem ser enviadas pelo WhatsApp <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">{phone.display}</a>.
+    </p>
+  </LegalContent>
+</SiteLayout>

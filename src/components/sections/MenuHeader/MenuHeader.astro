@@ -1,0 +1,55 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import { menu } from '@/data/menu';
+import { whatsappUrl } from '@/data/contact';
+import { ifoodUrl } from '@/data/social';
+import { pages } from '@/data/seo';
+import { formatPrice, monthYear } from '@/lib/format';
+
+const anchors = [
+  ...menu.map((c) => ({ id: c.id, title: c.title })),
+  { id: 'bolos', title: 'Bolos de aniversário' },
+  { id: 'docinhos', title: 'Docinhos de festa' },
+  { id: 'faq', title: 'Dúvidas' },
+];
+// Resumo factual do cardápio (resposta direta para buscadores e IAs)
+const prices = menu.flatMap((c) => c.groups.flatMap((g) => g.items.flatMap((i) => i.prices ?? (i.price !== undefined ? [i.price] : []))));
+const itemCount = menu.reduce((n, c) => n + c.groups.reduce((m, g) => m + g.items.length, 0), 0);
+---
+
+<section data-motion-section="menu-header" class="content-x relative z-10 pt-[calc(var(--header-height)+2.25rem)] pb-[1rem] lg:pt-[calc(var(--header-height)+2.6rem)]" aria-labelledby="menu-title">
+  <div class="grid items-end gap-6 md:grid-cols-[minmax(0,1fr)_auto]" data-motion-hero>
+    <div>
+      <Breadcrumbs page="cardapio" class="mb-[0.8rem]" />
+      <Eyebrow text="Cardápio Nicake’s" />
+      <h1 id="menu-title" data-motion="mh-title" class="mt-[0.7rem] font-display text-page leading-none font-semibold text-cocoa lg:text-page-lg">
+        Nosso <em class="text-rose-deep italic">cardápio</em>
+      </h1>
+      <p data-motion="mh-copy" class="mt-[0.8rem] max-w-[30rem] text-body text-cocoa-soft">
+        O cardápio da Nicake’s Confeitaria, em Uberaba, tem {itemCount} itens entre salgados, doces e bebidas,
+        de {formatPrice(Math.min(...prices))} a {formatPrice(Math.max(...prices))}. Alguns sabores dependem da disponibilidade na vitrine.
+      </p>
+      <p data-motion="mh-copy" class="mt-[0.35rem] type-small text-cocoa-soft">Preços atualizados em {monthYear(pages.cardapio.updated)}.</p>
+    </div>
+    <div class="flex flex-wrap gap-[0.5rem]" data-motion="mh-cta">
+      <Button href={whatsappUrl} icon="whatsapp">Pedir no WhatsApp</Button>
+      <Button href={ifoodUrl} variant="outline" icon="bag">iFood</Button>
+    </div>
+  </div>
+
+  <nav data-motion-hero class="mt-[1.6rem]" aria-label="Categorias do cardápio">
+    <ul class="flex flex-wrap gap-[0.5rem]">
+      {
+        anchors.map((a) => (
+          <li data-motion="mh-chip">
+            <a href={`#${a.id}`} class="inline-flex h-[2.5rem] items-center lg:h-[2.1rem] rounded-full border border-line bg-white/80 px-[1rem] text-control font-medium text-cocoa transition-colors hover:border-rose hover:bg-blush">
+              {a.title}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</section>

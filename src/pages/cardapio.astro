@@ -1,0 +1,29 @@
+---
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import MenuHeader from '@/components/sections/MenuHeader/MenuHeader.astro';
+import MenuCategory from '@/components/sections/MenuCategory/MenuCategory.astro';
+import BirthdayCakes from '@/components/sections/BirthdayCakes/BirthdayCakes.astro';
+import PartySweets from '@/components/sections/PartySweets/PartySweets.astro';
+import Faq from '@/components/sections/Faq/Faq.astro';
+import { menuFaqItems } from '@/data/faq';
+import { menu } from '@/data/menu';
+import { menuGraph } from '@/data/schema';
+import { absoluteUrl, pages } from '@/data/seo';
+
+const menuId = `${absoluteUrl(pages.cardapio.path, Astro.site)}#menu`;
+---
+
+<SiteLayout page="cardapio" schema={[menuGraph(Astro.site)]} mainEntity={menuId}>
+  <MenuHeader />
+  {menu.map((category) => <MenuCategory category={category} />)}
+  <BirthdayCakes />
+  <PartySweets />
+  <Faq
+    items={menuFaqItems}
+    eyebrow="Dúvidas sobre o cardápio"
+    title="Antes de"
+    accent="escolher o seu."
+    lead="Preços, formas de pedido, entrega pelo iFood, disponibilidade e horário da loja."
+    question="Olá! Tenho uma dúvida sobre o cardápio da Nicake’s."
+  />
+</SiteLayout>
