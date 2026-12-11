@@ -112,7 +112,7 @@ export const menu: MenuCategory[] = [
         title: "Donuts",
         itemPrefix: "Donut de",
         items: [
-          { name: "Brigadeiro de chocolate", price: 15 },
+          { id: "donut-brigadeiro-chocolate", name: "Brigadeiro de chocolate", price: 15 },
           { id: "donut-brigadeiro-ninho", name: "Brigadeiro de Ninho", price: 15 },
           { name: "Ovomaltine", price: 17 },
           { name: "Doce de leite", price: 15 },
