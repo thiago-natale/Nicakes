@@ -7,7 +7,7 @@ const SMALL: Record<string, number> = {
   '/images/bestseller-morango-cravejado.webp': 280,
   '/images/bestseller-coxinha-costela.webp': 280,
   '/images/bestseller-cake-matilda.webp': 280,
-  '/images/treat-donut-ninho.webp': 280,
+  '/images/treat-donut-chocolate.webp': 280,
   '/images/treat-brownie-nutella.webp': 280,
   '/images/treat-red-velvet.webp': 280,
   '/images/sobre/sobre-bolo-tres-andares.webp': 512,
