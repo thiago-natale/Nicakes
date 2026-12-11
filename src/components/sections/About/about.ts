@@ -54,20 +54,20 @@ export const stats: { value: string; label: string; sr: string }[] = [
   { value: String(openDays), label: 'dias por semana abertos', sr: `Aberto ${openDays} dias por semana` },
 ];
 
-/** Fotos da colagem (provisórias — trocar por bastidores reais: mãos decorando, vitrine/fachada). */
+/** Fotos da colagem — recortes de fotos reais de encomendas (bolo 4:5 e docinhos 1:1), em /public/images/sobre/. */
 export const collage = {
   main: {
-    src: '/images/custom-birthday-cake.webp',
-    alt: 'Bolo de aniversário de dois andares em tons de rosa, decorado com rosas',
-    width: 1100,
-    height: 614,
-    position: '62% 50%',
+    src: '/images/sobre/sobre-bolo-tres-andares.webp',
+    alt: 'Bolo de três andares branco, com rendas de chantilly e flores bordô pintadas à mão',
+    width: 858,
+    height: 1072,
+    position: '50% 50%',
   },
   detail: {
-    src: '/images/bestseller-morango-cravejado.webp',
-    alt: 'Morango cravejado envolto em chocolate branco',
-    width: 420,
-    height: 420,
+    src: '/images/sobre/sobre-docinhos-brigadeiros.webp',
+    alt: 'Bandeja de cristal com brigadeiros brancos decorados com rosinhas de chocolate',
+    width: 800,
+    height: 800,
     position: '50% 50%',
   },
 };

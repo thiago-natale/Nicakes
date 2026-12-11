@@ -72,19 +72,6 @@ export const orderGallery: GalleryPhoto[] = [
     focus: '50% 55%',
   },
   {
-    kind: 'cake',
-    slug: 'bolo-tres-andares',
-    alt: 'Bolo de três andares branco, com rendas de chantilly e flores bordô pintadas à mão',
-    focus: '47% 55%',
-  },
-  {
-    kind: 'sweets',
-    slug: 'docinhos-brigadeiros-bandeja-cristal',
-    alt: 'Pedido personalizado de docinhos: bandeja de cristal com brigadeiros brancos decorados com rosinhas de chocolate',
-    focus: '50% 55%',
-    full: 1280,
-  },
-  {
     kind: 'sweets',
     slug: 'docinhos-ninho-nutella-ferrero',
     alt: 'Pedido personalizado de docinhos em forminhas, vistos de cima: brigadeiros brancos com Nutella, marmorizados com coração dourado e cobertos de amendoim',

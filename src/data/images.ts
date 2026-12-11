@@ -10,7 +10,8 @@ const SMALL: Record<string, number> = {
   '/images/treat-donut-ninho.webp': 280,
   '/images/treat-brownie-nutella.webp': 280,
   '/images/treat-red-velvet.webp': 280,
-  '/images/custom-birthday-cake.webp': 640,
+  '/images/sobre/sobre-bolo-tres-andares.webp': 512,
+  '/images/sobre/sobre-docinhos-brigadeiros.webp': 400,
 };
 
 /** `srcset` com a versão menor (se existir) e a original (`width` = largura real). */
