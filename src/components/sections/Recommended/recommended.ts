@@ -15,22 +15,22 @@ interface Recommendation {
 
 const items: Recommendation[] = [
   {
-    ref: 'donut-brigadeiro-ninho',
-    description: 'Recheado com\nbrigadeiro de Ninho.',
-    image: '/images/treat-donut-ninho.webp',
-    alt: 'Donut recheado com creme de Ninho e polvilhado com leite em pó',
+    ref: 'donut-brigadeiro-chocolate',
+    description: 'Recheado com\nbrigadeiro de chocolate.',
+    image: '/images/treat-donut-chocolate.webp',
+    alt: 'Dois donuts empilhados, cobertos com chocolate e raspas, recheados com brigadeiro de chocolate',
   },
   {
     ref: { id: 'brownie-nutella', variant: '2 camadas' },
     description: 'Duas camadas com\nrecheio de Nutella.',
     image: '/images/treat-brownie-nutella.webp',
-    alt: 'Brownie de duas camadas recheado com Nutella',
+    alt: 'Brownie de duas camadas recheado e coberto com creme de Nutella',
   },
   {
     ref: 'cake-red-velvet',
     description: 'Massa macia e\ncreme aveludado.',
     image: '/images/treat-red-velvet.webp',
-    alt: 'Fatia de bolo Red Velvet com camadas de creme branco',
+    alt: 'Fatia de bolo Red Velvet com três camadas de massa vermelha e creme branco',
   },
 ];
 
