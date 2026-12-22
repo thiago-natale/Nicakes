@@ -25,24 +25,24 @@ export interface HoursEntry {
   days: DayCode[];
   /** Nome da faixa de dias exibido no site ("Terça a sábado") */
   label: string;
-  /** "09:00" — ausente quando fechado */
+  /** "10:00" — ausente quando fechado */
   opens?: string;
   closes?: string;
 }
 
 export const hours: HoursEntry[] = [
-  { days: ['Tu', 'We', 'Th', 'Fr', 'Sa'], label: 'Terça a sábado', opens: '09:00', closes: '19:00' },
-  { days: ['Su'], label: 'Domingo', opens: '09:00', closes: '16:00' },
+  { days: ['Tu', 'We', 'Th', 'Fr', 'Sa'], label: 'Terça a sábado', opens: '10:00', closes: '19:00' },
+  { days: ['Su'], label: 'Domingo', opens: '10:00', closes: '16:00' },
   { days: ['Mo'], label: 'Segunda-feira' },
 ];
 
 /** A faixa está aberta? */
 export const isOpen = (h: HoursEntry): h is HoursEntry & { opens: string; closes: string } => Boolean(h.opens && h.closes);
 
-/** "9h às 19h" · "Fechado" */
+/** "10h às 19h" · "Fechado" */
 export const hoursTime = (h: HoursEntry): string => (isOpen(h) ? `${formatHour(h.opens)} às ${formatHour(h.closes)}` : 'Fechado');
 
-/** "09h — 19h" · "Fechado" (cartão da Loja) */
+/** "10h — 19h" · "Fechado" (cartão da Loja) */
 export const hoursShort = (h: HoursEntry): string => (isOpen(h) ? `${formatHour(h.opens, true)} — ${formatHour(h.closes, true)}` : 'Fechado');
 
 /** Dias da semana em que a loja abre (0 = domingo … 6 = sábado). */
