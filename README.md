@@ -157,10 +157,11 @@ Plano e diagnóstico: `claude/plano-performance.md` (projeto). A mesma animaçã
 - **Preloader em CSS puro** (`Preloader/preloader.css`): começa no 1º quadro, sem esperar o JS. O `preloader.client.ts` (sem GSAP) só abre os painéis quando o logo terminou e as animações estão prontas.
   - Na 1ª visita, o hero é pintado por baixo do preloader; o poster do vídeo é o LCP.
 - **Vídeo do hero:**
-  - versões comprimidas, celular 480p (~370 KB) e desktop 720p (~1,2–1,4 MB), WebM + MP4, sem áudio;
+  - gravação profissional do bolo Matilda (original vertical em `assets-originais/videos/Matilda.mov`), com o mesmo recorte em pé em todos os arquivos e no poster: o navegador não troca o arquivo ao redimensionar, e recortes diferentes ampliavam o vídeo (a coluna da mídia é quase quadrada no desktop, `--hero-media-ideal-w` em `hero.css`);
+  - versões comprimidas, celular 576×666 (~0,5–0,6 MB) e desktop 1080×1248 (~1,2–1,9 MB), WebM + MP4, sem áudio, ~17 s;
   - `preload="none"`: baixa só quando a entrada termina;
-  - poster WebP de 22 KB (1º quadro).
-  - O original `Chocolate_pouring.mp4` (6,6 MB) não é mais usado.
+  - poster WebP de 25 KB (1º quadro, 720×832).
+  - Os vídeos antigos (`Chocolate_pouring.mp4`, `hero-chocolate-*`) foram removidos do site.
 - **Animações sob demanda** (`scripts/motion/index.ts`):
   - Hero e Header iniciam no boot; as Encomendas também, no desktop, por causa do pin.
   - As outras seções têm o código num chunk próprio (`import()`), montado quando chegam perto da tela (`onApproach`, em `lazy.ts`) ou em momentos ociosos depois da 1ª interação.

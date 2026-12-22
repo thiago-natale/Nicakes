@@ -87,8 +87,9 @@ export function initMotion(root: HTMLElement, c: MotionConditions): (() => void)
       },
     });
   }
-  // Desktop: o vídeo fica levemente ampliado (fixo) para o parallax interno do scroll
-  if (video && c.isDesktop) gsap.set(video, { scale: 1.1 });
+  // Desktop: folga para o parallax interno do scroll. O vídeo já é mais alto que a
+  // moldura (hero.css); só a foto de reserva precisa ser ampliada.
+  if (video instanceof HTMLImageElement && c.isDesktop) gsap.set(video, { scale: 1.1 });
 
   // Splits feitos agora (fontes já carregadas). Só o parágrafo é revertido — e
   // depois, em momento ocioso; "carinho." e os destaques ficam divididos.

@@ -5,9 +5,13 @@
  * Em ambos, 100% = largura da superfície. */
 .site-frame {
   --hero-gap: clamp(1rem, 4vw - 1rem, 4.5rem);
-  --hero-media-share: 0.6154; /* 1.6fr ÷ 2.6fr — mesma proporção do grid do hero */
-  --hero-media-w: calc((100% - 2 * var(--content-px) - var(--hero-gap)) * var(--hero-media-share));
-  --hero-media-h: clamp(29.6rem, 36vw, min(46rem, 82svh));
+  /* mínimo 27rem: em ~900px a coluna é estreita e uma mídia mais alta cortaria as laterais do vídeo */
+  --hero-media-h: clamp(27rem, 45vw, min(46rem, 74svh));
+  /* Mídia quase quadrada: o vídeo original é vertical e a fatia ocupa
+     toda a largura dele. A largura sai da altura e nunca passa de metade do
+     conteúdo (o grid do hero repete essa regra com 50%). */
+  --hero-media-ideal-w: calc(var(--hero-media-h) * 1.05);
+  --hero-media-w: min(var(--hero-media-ideal-w), (100% - 2 * var(--content-px)) * 0.5);
   --hero-media-offset: 1.9rem; /* distância entre o header e o topo da mídia */
   --hero-header-h: var(--header-height); /* espaço reservado para o header fixo */
 }
@@ -63,8 +67,24 @@
 }
 
 @media (min-width: 56.25rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) min(var(--hero-media-ideal-w), 50%);
+  }
   .hero__media {
     aspect-ratio: auto;
+  }
+  /* Contém as margens negativas das máscaras: sem isso elas colapsam e a
+     1ª entrelinha do título fica maior que a 2ª */
+  .hero [data-motion='title-line'] {
+    display: flow-root;
+  }
+  /* Folga só na vertical para o parallax (desce 5% da própria altura): sem
+     ampliar o vídeo, a fatia aparece na largura inteira */
+  .hero__photo video {
+    position: relative;
+    top: -7%;
+    height: 110%;
+    max-width: none;
   }
 }
 
@@ -100,6 +120,26 @@
   /* a ponta da faixa vai até ~50% da mídia, escondida sob a foto e a forma sálvia */
   width: calc(100% - var(--hero-media-w) - var(--content-px) + 0.5 * var(--hero-media-w));
   height: 4rem;
+}
+
+/* Destaques — os três sempre em uma linha: ícone, texto e vãos acompanham a
+   largura da coluna (celular < 387px e tablet em duas colunas). O flex-wrap
+   fica só como reserva para quem aumenta a fonte do navegador. */
+.hero__highlights {
+  container-type: inline-size;
+}
+.hero__highlights-list {
+  column-gap: clamp(0.4rem, 9cqi - 0.85rem, 1.1rem);
+}
+.hero__highlight {
+  gap: clamp(0.28rem, 2cqi, 0.45rem);
+}
+.hero__highlight-circle {
+  width: clamp(1.55rem, 10.5cqi, 2rem);
+  height: clamp(1.55rem, 10.5cqi, 2rem);
+}
+.hero__highlight-text {
+  font-size: clamp(0.5625rem, 3.5cqi, 0.625rem);
 }
 
 /* Título — máscaras das linhas (a folga evita cortar acentos e descendentes) */
